@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import dataclass
 from datetime import datetime
+import json
 from pathlib import Path
 from typing import Any
 
@@ -60,22 +61,28 @@ class GoogleSheetsService:
         credentials_path: Path,
         spreadsheet_id: str,
         worksheet_name: str = "Sheet1",
+        credentials_json: str = "",
     ) -> None:
         self._credentials_path = credentials_path
+        self._credentials_json = credentials_json
         self._spreadsheet_id = spreadsheet_id
         self._worksheet_name = worksheet_name
         self._worksheet: gspread.Worksheet | None = None
         self._lock = asyncio.Lock()
 
     def _connect_sync(self) -> gspread.Worksheet:
-        if not self._credentials_path.exists():
-            raise FileNotFoundError(
-                f"Google credentials fayli topilmadi: {self._credentials_path}"
+        if self._credentials_json:
+            info = json.loads(self._credentials_json)
+            creds = Credentials.from_service_account_info(info, scopes=SCOPES)
+        else:
+            if not self._credentials_path.exists():
+                raise FileNotFoundError(
+                    f"Google credentials fayli topilmadi: {self._credentials_path}"
+                )
+            creds = Credentials.from_service_account_file(
+                str(self._credentials_path),
+                scopes=SCOPES,
             )
-        creds = Credentials.from_service_account_file(
-            str(self._credentials_path),
-            scopes=SCOPES,
-        )
         client = gspread.authorize(creds)
         spreadsheet = client.open_by_key(self._spreadsheet_id)
         try:

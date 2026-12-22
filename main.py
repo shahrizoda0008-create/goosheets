@@ -24,6 +24,7 @@ async def main() -> None:
         credentials_path=config.credentials_path,
         spreadsheet_id=config.spreadsheet_id,
         worksheet_name=config.worksheet_name,
+        credentials_json=config.google_credentials_json,
     )
     ai_parser = AIRecordParser(
         api_key=config.openai_api_key,

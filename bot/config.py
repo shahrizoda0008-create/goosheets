@@ -11,6 +11,7 @@ class Config:
     spreadsheet_id: str
     worksheet_name: str
     credentials_path: Path
+    google_credentials_json: str
     admin_ids: frozenset[int]
     openai_api_key: str
     openai_model: str
@@ -43,6 +44,7 @@ def load_config() -> Config:
     credentials_path = Path(
         os.getenv("GOOGLE_CREDENTIALS_PATH", "credentials.json").strip()
     )
+    google_credentials_json = os.getenv("GOOGLE_CREDENTIALS_JSON", "").strip()
     admin_ids = _parse_admin_ids(os.getenv("ADMIN_IDS", ""))
     openai_api_key = os.getenv("OPENAI_API_KEY", "").strip()
     openai_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
@@ -52,6 +54,7 @@ def load_config() -> Config:
         spreadsheet_id=spreadsheet_id,
         worksheet_name=worksheet_name,
         credentials_path=credentials_path,
+        google_credentials_json=google_credentials_json,
         admin_ids=admin_ids,
         openai_api_key=openai_api_key,
         openai_model=openai_model,
