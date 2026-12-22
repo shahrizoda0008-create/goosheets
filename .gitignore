@@ -1,0 +1,16 @@
+# Maxfiy fayllar
+.env
+credentials.json
+*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
