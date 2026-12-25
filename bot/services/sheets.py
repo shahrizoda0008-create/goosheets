@@ -128,6 +128,7 @@ class GoogleSheetsService:
                 max_id = max(max_id, int(row[0].strip()))
 
         new_id = max_id + 1
+        next_row = len(rows) + 1
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         clean_username = f"@{username}" if username else "-"
         new_row = [
@@ -139,7 +140,11 @@ class GoogleSheetsService:
             str(user_id),
             clean_username,
         ]
-        ws.append_row(new_row, value_input_option="USER_ENTERED")
+        ws.update(
+            range_name=f"A{next_row}:G{next_row}",
+            values=[new_row],
+            value_input_option="USER_ENTERED",
+        )
         return SheetRecord.from_row(new_row)
 
     async def add_record(
